@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zona Bakat Jatim</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #512da8, #673ab7);
+  color: white;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff4081, #7c4dff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 100;
+}
+#intro h1 {
+  font-size: 70px;
+  letter-spacing: 4px;
+  animation: zoom 2s infinite alternate;
+  text-shadow: 0 0 30px rgba(255,255,255,0.8);
+}
+#intro p {
+  font-size: 22px;
+  opacity: 0.9;
+  margin-top: 10px;
+}
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+/* HALAMAN UTAMA */
+#main {
+  display: none;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h2 {
+  font-size: 26px;
+  margin: 0;
+}
+#seleksiBtn {
+  background: #fff;
+  color: #6a1b9a;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#seleksiBtn:hover {
+  background: #d1c4e9;
+}
+
+/* FORM SELEKSI */
+#seleksiForm {
+  display: none;
+  background: #fff;
+  color: #333;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 20px;
+  max-width: 480px;
+  margin-inline: auto;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  animation: slideDown 0.5s ease;
+}
+@keyframes slideDown {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+#seleksiForm h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #5a2ea6;
+}
+
+label {
+  font-weight: bold;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+}
+button {
+  background-color: #7b3fe4;
+  color: white;
+  font-size: 17px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background-color: #5a2ea6;
+}
+
+/* PREVIEW FOTO */
+.preview-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+.preview-container img {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #7b3fe4;
+}
+
+/* HASIL */
+.hasil {
+  margin-top: 20px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  display: none;
+}
+.lolos { color: green; }
+.gagal { color: red; }
+
+/* GALERI */
+#pesertaSlider {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  margin-top: 30px;
+  scroll-behavior: smooth;
+  padding-bottom: 20px;
+}
+.peserta {
+  background: rgba(255,255,255,0.1);
+  min-width: 260px;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.peserta:hover { transform: scale(1.05); }
+.peserta img {
+  width: 100%;
+  border-radius: 10px;
+}
+.slider-karya {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-top: 10px;
+}
+.slider-karya img { height: 120px; border-radius: 10px; }
+
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>ZONA BAKAT</h1>
+  <p>Temukan bakat terbaik dari seluruh Jawa Timur 🌟</p>
+  <audio autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/25/audio_40a9f1ec94.mp3?filename=inspiring-corporate-uplifting-ambient-14348.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<div id="main">
+
+  <header>
+    <h2>🌟 Zona Bakat Jawa Timur</h2>
+    <button id="seleksiBtn">Seleksi</button>
+  </header>
+
+  <!-- FORM SELEKSI -->
+  <form id="seleksiForm" enctype="multipart/form-data">
+
+    <h1>Form Seleksi Zona Bakat</h1>
+
+    <label for="nama">Nama Lengkap</label>
+    <input type="text" id="nama" required>
+
+    <label for="namaSertifikat">Nama di Sertifikat</label>
+    <input type="text" id="namaSertifikat" required>
+
+    <label for="bakat">Bakat / Hobi / Karya</label>
+    <input type="text" id="bakat" required>
+
+    <label for="deskripsi">Deskripsi Karya</label>
+    <textarea id="deskripsi" required></textarea>
+
+    <label>Foto KTP / Kartu Pelajar</label>
+    <input type="file" id="fotoID" accept="image/*" required>
+    <div class="preview-container" id="previewKTP"></div>
+
+    <label>Foto Karya (maks 3 foto)</label>
+    <input type="file" id="fotoKarya" accept="image/*" multiple required>
+    <div class="preview-container" id="previewKarya"></div>
+
+    <button type="submit">Kirim</button>
+
+    <div id="hasil" class="hasil"></div>
+  </form>
+
+  <h3 style="text-align:center;margin-top:20px;">🎭 Galeri Bakat Jawa Timur</h3>
+  <div id="pesertaSlider"></div>
+
+</div>
+
+<script>
+// INTRO
+setTimeout(() => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.display = "block";
+}, 7000);
+
+// Toggle Form
+document.getElementById("seleksiBtn").addEventListener("click", () => {
+  const form = document.getElementById("seleksiForm");
+  form.style.display = form.style.display === "block" ? "none" : "block";
+});
+
+// Preview Foto KTP
+document.getElementById("fotoID").addEventListener("change", function(){
+    const preview = document.getElementById("previewKTP");
+    preview.innerHTML = "";
+    if(this.files && this.files[0]){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            preview.appendChild(img);
+        }
+        reader.readAsDataURL(this.files[0]);
+    }
+});
+
+// Preview Foto Karya
+document.getElementById("fotoKarya").addEventListener("change", function(){
+    const preview = document.getElementById("previewKarya");
+    preview.innerHTML = "";
+    const files = Array.from(this.files).slice(0,3);
+    files.forEach(file=>{
+        const reader = new FileReader();
+        reader.onload = function(e){
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            preview.appendChild(img);
+        }
+        reader.readAsDataURL(file);
+    });
+});
+
+// LOGIKA SELEKSI
+document.getElementById("seleksiForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    const nama = document.getElementById("nama").value.trim().toLowerCase();
+    const namaSertifikat = document.getElementById("namaSertifikat").value.trim().toLowerCase();
+    const bakat = document.getElementById("bakat").value.trim().toLowerCase();
+    const deskripsi = document.getElementById("deskripsi").value.trim().toLowerCase();
+    const fotoID = document.getElementById("fotoID").files.length;
+    const fotoKarya = document.getElementById("fotoKarya").files.length;
+    const hasil = document.getElementById("hasil");
+
+    // CEK FORM LENGKAP
+    if (!nama || !namaSertifikat || !bakat || !deskripsi || fotoID === 0 || fotoKarya === 0) {
+        hasil.style.display = "block";
+        hasil.className = "hasil gagal";
+        hasil.innerText = "Tidak Lolos — Form tidak lengkap.";
+        return;
+    }
+
+    if (fotoKarya > 3) {
+        hasil.style.display = "block";
+        hasil.className = "hasil gagal";
+        hasil.innerText = "Tidak Lolos — Maksimal 3 foto karya.";
+        return;
+    }
+
+    // CEK NAMA IDENTITAS VS NAMA DI SERTIFIKAT
+    if (nama !== namaSertifikat) {
+        hasil.style.display = "block";
+        hasil.className = "hasil gagal";
+        hasil.innerText = "Tidak Lolos — Nama pada sertifikat tidak sesuai identitas.";
+        return;
+    }
+
+    // CEK DESKRIPSI VS BAKAT
+    if (!deskripsi.includes(bakat)) {
+        hasil.style.display = "block";
+        hasil.className = "hasil gagal";
+        hasil.innerText = "Tidak Lolos — Deskripsi tidak sesuai dengan bakat.";
+        return;
+    }
+
+    // LOLOS
+    hasil.style.display = "block";
+    hasil.className = "hasil lolos";
+    hasil.innerText = "LOLOS — Data berhasil dikirim!";
+
+    // Tampilkan peserta di slider
+    const pesertaSlider = document.getElementById("pesertaSlider");
+    const pesertaDiv = document.createElement("div");
+    pesertaDiv.classList.add("peserta");
+
+    // Slider karya
+    const karyaSlider = document.createElement("div");
+    karyaSlider.classList.add("slider-karya");
+    const files = Array.from(document.getElementById("fotoKarya").files).slice(0,3);
+    files.forEach(file=>{
+        const reader = new FileReader();
+        reader.onload = function(e){
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            karyaSlider.appendChild(img);
+        }
+        reader.readAsDataURL(file);
+    });
+
+    // Foto KTP
+    const readerKTP = new FileReader();
+    readerKTP.onload = function(e){
+        const imgKTP = document.createElement("img");
+        imgKTP.src = e.target.result;
+        imgKTP.style.width="100px";
+        imgKTP.style.marginBottom="10px";
+
+        pesertaDiv.innerHTML = `<h4>${document.getElementById("nama").value}</h4><p>${document.getElementById("bakat").value}</p>`;
+        pesertaDiv.prepend(imgKTP);
+        pesertaDiv.appendChild(karyaSlider);
+        pesertaSlider.appendChild(pesertaDiv);
+    }
+    readerKTP.readAsDataURL(document.getElementById("fotoID").files[0]);
+
+    // Reset form
+    this.reset();
+    document.getElementById("previewKTP").innerHTML = "";
+    document.getElementById("previewKarya").innerHTML = "";
+});
+</script>
+
+</body>
+</html>
